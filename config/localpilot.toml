@@ -1,0 +1,57 @@
+# LocalPilot MCP configuration
+# (Phase 1 diagnostics + Phase 2 workspace filesystem + Phase 3 system intelligence).
+#
+# The transport is fixed to STDIO in code and is intentionally NOT configurable.
+# Unknown keys (including a "transport" key) are rejected at startup.
+
+[server]
+name = "LocalPilot"
+
+[logging]
+# DEBUG | INFO | WARNING | ERROR | CRITICAL. Logs are JSON lines on stderr.
+level = "INFO"
+# Relative paths resolve against this file's directory (config/), so this writes
+# to <project>/logs/localpilot.log. Use "" to disable file logs.
+file = "../logs/localpilot.log"
+max_bytes = 1048576
+backup_count = 3
+
+[system]
+# CPU sampling window for CPU usage tools and get_system_info (0.0-5.0 seconds).
+cpu_sample_seconds = 0.1
+# Collect usage for local fixed disks only (network/optical mounts are skipped).
+# Setting this to false makes get_disk_usage return status "disabled".
+include_disks = true
+
+[filesystem]
+# Phase 2 paths are relative to this config file's directory (config/).
+# The workspace is the default resolution base for relative tool paths.
+workspace = "../workspace"
+# Every tool path must resolve inside one of these roots; the workspace must be
+# inside at least one of them. UNC/device paths and drive roots are rejected.
+approved_roots = ["../workspace", "C:/MCP-Lab"]
+# Maximum UTF-8 byte size for read_file, create_file and write_file (1 .. 10485760).
+max_file_bytes = 1048576
+# Maximum entries returned by list_directory and matches returned by search_files (1 .. 1000).
+max_entries = 200
+# Only these text extensions can be read, created, written, moved, renamed or deleted.
+allowed_extensions = [
+    ".txt",
+    ".md",
+    ".markdown",
+    ".json",
+    ".jsonl",
+    ".toml",
+    ".yaml",
+    ".yml",
+    ".csv",
+    ".tsv",
+    ".log",
+    ".ini",
+    ".cfg",
+    ".conf",
+    ".xml",
+    ".html",
+    ".htm",
+    ".css",
+]

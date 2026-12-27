@@ -1,0 +1,18 @@
+# Python / local environment
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+build/
+dist/
+
+# Local runtime output
+logs/
+*.log
+
+# Local overrides
+.env
+.env.*

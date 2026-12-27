@@ -1,0 +1,6 @@
+import sys
+sys.path.insert(0, 'src')
+from localpilot_mcp.tools import TOOL_NAMES, PHASE5_BROWSER_TOOL_NAMES, PHASE5_NETWORK_TOOL_NAMES
+print("TOOL_NAMES:", TOOL_NAMES)
+print("PHASE5_BROWSER:", PHASE5_BROWSER_TOOL_NAMES)
+print("PHASE5_NETWORK:", PHASE5_NETWORK_TOOL_NAMES)
