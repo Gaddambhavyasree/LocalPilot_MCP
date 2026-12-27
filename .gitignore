@@ -1,18 +1,28 @@
-# Python / local environment
-.venv/
+# Python
 __pycache__/
-*.py[cod]
-*.egg-info/
-.pytest_cache/
-.ruff_cache/
-.mypy_cache/
-build/
-dist/
+*.pyc
+*.pyo
+*.pyd
+.Python
 
-# Local runtime output
-logs/
-*.log
-
-# Local overrides
+# Environment variables
 .env
-.env.*
+
+# Audit logs (generated at runtime)
+audit_logs/
+
+# Phase completion reports (personal)
+PHASE4_COMPLETION_REPORT.md
+PHASE5_COMPLETION_REPORT.md
+
+# Phase plan (personal)
+PHASE5_PLAN.md
+
+# uv.lock (managed separately)
+uv.lock
+
+# Windows
+.DS_Store
+
+# workspace
+workspace/
