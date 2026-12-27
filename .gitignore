@@ -26,3 +26,6 @@ uv.lock
 
 # workspace
 workspace/
+
+# Logs
+logs/
